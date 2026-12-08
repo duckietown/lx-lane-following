@@ -45,24 +45,24 @@ You should now see the `dt-ros2-core` repo inside the `packages` folder (`packag
 
 - 💻 Update your laptop/desktop: `dts desktop update`
 
-- 🚙 Update your Duckiebot: `dts duckiebot update ROBOTNAME` (where `ROBOTNAME` is the name of your Duckiebot chosen during the initialization procedure.)
+- 🚙 Update your Duckiebot: `dts duckiebot update ROBOT_NAME` (where `ROBOT_NAME` is the name of your Duckiebot chosen during the initialization procedure.)
 
 
 ## 3. Bring up the ROS 2 stack on your robot
 
 The lane following demo runs on the ROS 2 robot stack. Start it explicitly, both on a real Duckiebot and on a virtual one:
 
-    dts stack up -H ROBOTNAME ros2/duckiebot
-    dts stack up -H ROBOTNAME ros2-core/default
+    dts stack up -H ROBOT_NAME ros2/duckiebot
+    dts stack up -H ROBOT_NAME ros2-core/default
 
 The first stack provides the ROS 2 drivers (camera, wheels, encoders, LEDs); the second one provides the car interface (`kinematics_node`, `car_cmd_switch_node`, `joy_mapper_node`) that turns `v, omega` commands into wheel commands.
 
 For a **virtual robot** in the Duckiematrix, create and start it first (virtual robots still autoboot the ROS 1 stack; the ROS 2 stack is started explicitly for now):
 
-    dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOTNAME
-    dts duckiebot virtual start ROBOTNAME
-    dts stack up -H ROBOTNAME ros2/duckiebot
-    dts stack up -H ROBOTNAME ros2-core/default
+    dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOT_NAME
+    dts duckiebot virtual start ROBOT_NAME
+    dts stack up -H ROBOT_NAME ros2/duckiebot
+    dts stack up -H ROBOT_NAME ros2-core/default
 
 The Duckiematrix itself is started as usual (`dts matrix run ...`, `dts matrix attach ...`), see the [first notebook](./notebooks/00_DTS_devel_API.ipynb).
 
@@ -79,7 +79,7 @@ dts code editor
 
 Wait for a URL to appear on the terminal, then click on it or copy-paste it in the address bar of your browser to access the code editor. The first thing you will see in the code editor is this same document, you can continue there.
 
-The editor ships with ROS 2 (Jazzy) and the Duckietown messages: notebooks can connect to your robot (see the `RosSession(ROBOT_NAME)` cells) and a terminal inside the editor has `ros2 topic list`, `ros2 topic echo`, `ros2 node list`, `ros2 param list/get/set` and `ros2 service call`. A terminal connects to the robot's zenoh router after you run `dt-ros2-connect ROBOTNAME` in it; notebooks connect with the `RosSession(ROBOT_NAME)` cell.
+The editor ships with ROS 2 (Jazzy) and the Duckietown messages: notebooks can connect to your robot (see the `RosSession(ROBOT_NAME)` cells) and a terminal inside the editor has `ros2 topic list`, `ros2 topic echo`, `ros2 node list`, `ros2 param list/get/set` and `ros2 service call`. A terminal connects to the robot's zenoh router after you run `dt-ros2-connect ROBOT_NAME` in it; notebooks connect with the `RosSession(ROBOT_NAME)` cell.
 
 
 ### Walkthrough of notebooks
@@ -101,11 +101,11 @@ In short, from the `dt-ros2-core` submodule:
 
 ```bash
 cd packages/dt-ros2-core
-dts devel build -H ROBOTNAME
-dts devel run -H ROBOTNAME -L lane-following
+dts devel build -H ROBOT_NAME
+dts devel run -H ROBOT_NAME -L lane-following
 ```
 
-The `lane-following` launcher (`launchers/lane-following.sh`) runs `ros2 launch duckietown_demos lane_following.launch.py veh:=ROBOTNAME`, which starts `line_detector_node`, `ground_projection_node`, `lane_filter_node`, `lane_controller_node`, `fsm_node` and `led_emitter_node` in the robot's namespace.
+The `lane-following` launcher (`launchers/lane-following.sh`) runs `ros2 launch duckietown_demos lane_following.launch.py veh:=ROBOT_NAME`, which starts `line_detector_node`, `ground_projection_node`, `lane_filter_node`, `lane_controller_node`, `fsm_node` and `led_emitter_node` in the robot's namespace.
 
 This API is introduced in the [first notebook](./notebooks/00_DTS_devel_API.ipynb).
 
