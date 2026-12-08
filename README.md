@@ -53,16 +53,14 @@ You should now see the `dt-ros2-core` repo inside the `packages` folder (`packag
 The lane following demo runs on the ROS 2 robot stack. Start it explicitly, both on a real Duckiebot and on a virtual one:
 
     dts stack up -H ROBOT_NAME ros2/duckiebot
-    dts stack up -H ROBOT_NAME ros2-core/default
 
-The first stack provides the ROS 2 drivers (camera, wheels, encoders, LEDs); the second one provides the car interface (`kinematics_node`, `car_cmd_switch_node`, `joy_mapper_node`) that turns `v, omega` commands into wheel commands.
+The stack provides the ROS 2 drivers (camera, wheels, encoders, LEDs) and, through its `car-interface` service, the car interface (`kinematics_node`, `car_cmd_switch_node`, `joy_mapper_node`) that turns `v, omega` commands into wheel commands.
 
 For a **virtual robot** in the Duckiematrix, create and start it first (virtual robots still autoboot the ROS 1 stack; the ROS 2 stack is started explicitly for now):
 
     dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOT_NAME
     dts duckiebot virtual start ROBOT_NAME
     dts stack up -H ROBOT_NAME ros2/duckiebot
-    dts stack up -H ROBOT_NAME ros2-core/default
 
 The Duckiematrix itself is started as usual (`dts matrix run ...`, `dts matrix attach ...`), see the [first notebook](./notebooks/00_DTS_devel_API.ipynb).
 
