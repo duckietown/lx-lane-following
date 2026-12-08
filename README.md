@@ -45,7 +45,7 @@ You should now see the `dt-core` repo inside the `packages` folder.
 
 - 💻 Update your laptop/desktop: `dts desktop update`
 
-- 🚙 Update your Duckiebot: `dts duckiebot update ROBOTNAME` (where `ROBOTNAME` is the name of your Duckiebot chosen during the initialization procedure.)
+- 🚙 Update your Duckiebot: `dts duckiebot update ROBOT_NAME` (where `ROBOT_NAME` is the name of your Duckiebot chosen during the initialization procedure.)
 
 
 ## 3. Work on the exercise
